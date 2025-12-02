@@ -65,8 +65,29 @@ tensorboard_patch/
 ## 3. 适用前提
 
 - 仓库结构为官方 `ai-toolkit`；
-- 仓库根目录下存在 Python 虚拟环境 `venv`，且已安装包含 `tensorboard` 在内的依赖；
+- 仓库根目录下存在 Python 虚拟环境 `venv`；
+- 虚拟环境中已安装 **tensorboard**（见下文 3.1）；
 - Node.js 环境可正常运行 `ui` 下的 `npm run dev`。
+
+### 3.1 安装 / 检查 tensorboard
+
+在 `ai-toolkit` 仓库根目录执行（Windows PowerShell 示例）：
+
+```bash
+cd D:\path\to\ai-toolkit
+
+# 如果还没有虚拟环境，先创建并激活
+python -m venv venv
+.\venv\Scripts\activate
+
+# 安装 tensorboard（通常会随部分训练依赖一起装好，这里是确保一下）
+pip install tensorboard
+
+# 可选：确认可执行文件存在
+dir venv\Scripts\tensorboard*
+```
+
+若能看到 `tensorboard.exe`，即可搭配本补丁正常使用。
 
 ---
 
